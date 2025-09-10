@@ -70,12 +70,16 @@ const useAuth = () => {
   return { isLoggedIn, login, logout }
 }
 
+// 主布局组件接口
+interface MainLayoutProps {
+  logout: () => void
+}
+
 // 主布局组件
-const MainLayout: React.FC = () => {
+const MainLayout: React.FC<MainLayoutProps> = ({ logout }) => {
   const [collapsed, setCollapsed] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
-  const { logout } = useAuth()
 
   // 用户下拉菜单
   const userMenuItems = [
@@ -208,7 +212,7 @@ const MainLayout: React.FC = () => {
 
 // 主应用组件
 const App: React.FC = () => {
-  const { isLoggedIn, login } = useAuth()
+  const { isLoggedIn, login, logout } = useAuth()
   const location = useLocation()
 
   // 如果未登录且不在登录页面，显示登录页
@@ -218,7 +222,7 @@ const App: React.FC = () => {
 
   // 如果已登录但在登录页面，重定向到首页
   if (isLoggedIn && location.pathname === '/login') {
-    return <MainLayout />
+    return <MainLayout logout={logout} />
   }
 
   // 登录页面
@@ -227,7 +231,7 @@ const App: React.FC = () => {
   }
 
   // 主应用布局
-  return <MainLayout />
+  return <MainLayout logout={logout} />
 }
 
 export default App
